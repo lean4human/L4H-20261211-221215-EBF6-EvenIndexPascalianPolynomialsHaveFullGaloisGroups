@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221215-EBF6-EvenIndexPascalianPolynomialsHaveFullGaloisGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, define the Pascalian polynomial by\n\n$$\nP_n(z)=\\sum_{k=0}^{n}\\binom{n}{\\left\\lfloor\\frac{n-k}{2}\\right\\rfloor}z^{n-k}.\n$$\n\nProve or disprove that for every even $n$, the Galois group of the splitting field of $P_n$ over $\\mathbb{Q}$ is isomorphic to the full symmetric group $S_n$ on $n$ letters.",
+          "title": "Levens’s conjecture on full Galois groups of even-index Pascalian polynomials",
+          "value": "A resolution would determine whether the splitting field of every even-index Pascalian polynomial over the rationals has the full symmetric group of the corresponding degree."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，定义帕斯卡型多项式\n\n$$\nP_n(z)=\\sum_{k=0}^{n}\\binom{n}{\\left\\lfloor\\frac{n-k}{2}\\right\\rfloor}z^{n-k}.\n$$\n\n证明或否证下述猜想。对每个偶数 $n$，$P_n$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $n$ 个字母上的全对称群 $S_n$。",
+          "title": "莱文斯关于偶数下标帕斯卡型多项式具有全伽罗瓦群的猜想",
+          "value": "解决该猜想将确定每个偶数下标的帕斯卡型多项式在有理数域上的分裂域是否具有该次数的全对称群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Owen Levens"
+        ],
+        "locator": "Section Six, subsection Two, Conjecture Six dot Four, first sentence, printed page twenty.",
+        "path": "README.md",
+        "prior_credit": "Owen Levens defined the Pascalian polynomials in Section One and posed the even-index Galois group conjecture in Section Six.",
+        "revision": "7993f22ba223595b30a3db8c5bd5b2244808b071",
+        "sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486"
+      },
+      "state": "preparing",
+      "target_digest": "30f814692e03588b12200a3d609d8225414431065a3664a8e2b3ca631a2b2610"
+    }
+  }
 }
