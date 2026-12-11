@@ -24,6 +24,30 @@
           "value": "解决该猜想将确定每个偶数下标的帕斯卡型多项式在有理数域上的分裂域是否具有该次数的全对称群。"
         }
       },
+      "review": {
+        "boundary_cases": "Theorem Three dot Four gives the initial polynomial as one. Its splitting field is the rational field, and the degree-zero symmetric group is trivial.",
+        "correspondence": {
+          "conclusion": "The splitting-field Galois group over the rationals is isomorphic to the full symmetric group on as many letters as the index of the polynomial.",
+          "correspondence": "The finite range supplies both inclusive endpoints, natural division supplies the floor, and the Lean group equivalence supplies the full symmetric group conclusion.",
+          "definitions": "Page one defines the coefficients by a binomial coefficient with a floor in its lower entry and sums them in descending powers through the constant term.",
+          "hypotheses": "The index is an even natural number and the coefficient field is the rational field, as supplied by the section introducing the Galois group conjecture.",
+          "reviewer": "site-review-fPnS9hLHO_GJKsdJV-ab9j9SfhOSUW7JePAEUwek4Q4",
+          "scope": "The reviewed proposition is the first sentence. The second sentence has odd indices and asks for an isomorphism with a hyperoctahedral group.",
+          "source_statement": "Page twenty of Owen Levens’s first arXiv version states the even-index conjecture in the first sentence of Conjecture Six dot Four."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, polynomials over the rationals, splitting-field Galois groups, and multiplicative group isomorphisms.",
+        "domains": "Indices and summation variables are natural numbers, coefficients lie in the rationals, and the permutations act on a finite set of the indicated index cardinality.",
+        "evidence": {
+          "audit_sha256": "7901e4ea6b774a55d3ab73bf08fb3170511eb66ad1742cf8ac01751de24c4744",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebac65bf127c7919405f3669368a74dad2c402381f40a70e9451cb70176e6a17"
+        },
+        "nonvacuity": "Positive even indices such as two meet the premise and the defining sum is monic of the indicated degree. The Galois group condition must hold at each such index.",
+        "preparer": "site-publication-7993f22ba223595b30a3db8c5bd5b2244808b071",
+        "reviewer": "site-review-fPnS9hLHO_GJKsdJV-ab9j9SfhOSUW7JePAEUwek4Q4",
+        "source_sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486",
+        "target_digest": "30f814692e03588b12200a3d609d8225414431065a3664a8e2b3ca631a2b2610"
+      },
       "source": {
         "authors": [
           "Owen Levens"
@@ -34,7 +58,7 @@
         "revision": "7993f22ba223595b30a3db8c5bd5b2244808b071",
         "sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30f814692e03588b12200a3d609d8225414431065a3664a8e2b3ca631a2b2610"
     }
   }
