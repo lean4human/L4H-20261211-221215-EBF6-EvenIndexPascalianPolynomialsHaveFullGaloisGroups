@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nP_n(z)=\\sum_{k=0}^{n}\\binom{n}{\\left\\lfloor\\frac{n-k}{2}\\right\\rfloor}z^{n-k}.\n$$",
+      "id": "pascalian-polynomial",
+      "lean_fragment": "let polynomial : Polynomial ℚ :=\n      Finset.sum (Finset.range (n + 1)) (fun k =>\n        Polynomial.C (Nat.choose n ((n - k) / 2) : ℚ) * Polynomial.X ^ (n - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient field is the field of rational numbers. The index ranges over all even natural numbers, including zero.",
+      "id": "rational-field-and-even-domain",
+      "lean_fragment": "∀ n : ℕ, Even n →\n    let polynomial : Polynomial ℚ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every even $n$, the Galois group of the splitting field of $P_n$ over $\\mathbb{Q}$ is isomorphic to the full symmetric group $S_n$ on $n$ letters.",
+      "id": "full-symmetric-galois-group",
+      "lean_fragment": "Nonempty (Polynomial.Gal polynomial ≃* Equiv.Perm (Fin n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7993f22ba223595b30a3db8c5bd5b2244808b071",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the Pascalian coefficient formula and expresses the asserted symmetric Galois group for each even natural index, including zero.",
+      "credit": "Owen Levens introduced the Pascalian polynomial in the introduction and posed the even-index assertion in the first sentence of Conjecture Six dot Four.",
+      "motivation": "Levens’s study of sorted binomial coefficients asks whether the roots of every even-index Pascalian polynomial admit all permutations through automorphisms over the rationals.",
+      "statement": "For each natural number $n$, define the Pascalian polynomial by\n\n$$\nP_n(z)=\\sum_{k=0}^{n}\\binom{n}{\\left\\lfloor\\frac{n-k}{2}\\right\\rfloor}z^{n-k}.\n$$\n\nProve or disprove that for every even $n$, the Galois group of the splitting field of $P_n$ over $\\mathbb{Q}$ is isomorphic to the full symmetric group $S_n$ on $n$ letters.",
+      "title": "Levens’s conjecture on full Galois groups of even-index Pascalian polynomials"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出帕斯卡型多项式的系数定义，并对包括零在内的每个偶数自然数下标写明全对称伽罗瓦群断言。",
+      "credit": "欧文·莱文斯在论文引言中定义帕斯卡型多项式，并在猜想六点四的第一句提出偶数下标断言。",
+      "motivation": "莱文斯研究由排序二项式系数产生的多项式，并询问偶数下标的帕斯卡型多项式的根能否通过有理数域上的自同构实现全部置换。",
+      "statement": "对每个自然数 $n$，定义帕斯卡型多项式\n\n$$\nP_n(z)=\\sum_{k=0}^{n}\\binom{n}{\\left\\lfloor\\frac{n-k}{2}\\right\\rfloor}z^{n-k}.\n$$\n\n证明或否证下述猜想。对每个偶数 $n$，$P_n$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $n$ 个字母上的全对称群 $S_n$。",
+      "title": "莱文斯关于偶数下标帕斯卡型多项式具有全伽罗瓦群的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221215-EBF6-EvenIndexPascalianPolynomialsHaveFullGaloisGroups",
+  "review_scope": {
+    "boundary_cases": "Theorem Three dot Four gives the initial polynomial as one. Its splitting field is the rational field, and the degree-zero symmetric group is trivial.",
+    "correspondence": {
+      "conclusion": "The splitting-field Galois group over the rationals is isomorphic to the full symmetric group on as many letters as the index of the polynomial.",
+      "correspondence": "The finite range supplies both inclusive endpoints, natural division supplies the floor, and the Lean group equivalence supplies the full symmetric group conclusion.",
+      "definitions": "Page one defines the coefficients by a binomial coefficient with a floor in its lower entry and sums them in descending powers through the constant term.",
+      "hypotheses": "The index is an even natural number and the coefficient field is the rational field, as supplied by the section introducing the Galois group conjecture.",
+      "reviewer": "site-review-fPnS9hLHO_GJKsdJV-ab9j9SfhOSUW7JePAEUwek4Q4",
+      "scope": "The reviewed proposition is the first sentence. The second sentence has odd indices and asks for an isomorphism with a hyperoctahedral group.",
+      "source_statement": "Page twenty of Owen Levens’s first arXiv version states the even-index conjecture in the first sentence of Conjecture Six dot Four."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, polynomials over the rationals, splitting-field Galois groups, and multiplicative group isomorphisms.",
+    "domains": "Indices and summation variables are natural numbers, coefficients lie in the rationals, and the permutations act on a finite set of the indicated index cardinality.",
+    "nonvacuity": "Positive even indices such as two meet the premise and the defining sum is monic of the indicated degree. The Galois group condition must hold at each such index.",
+    "preparer": "site-publication-7993f22ba223595b30a3db8c5bd5b2244808b071",
+    "reviewer": "site-review-fPnS9hLHO_GJKsdJV-ab9j9SfhOSUW7JePAEUwek4Q4",
+    "source_sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486",
+    "target_digest": "30f814692e03588b12200a3d609d8225414431065a3664a8e2b3ca631a2b2610"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Owen Levens"
+    ],
+    "locator": "Section Six, subsection Two, Conjecture Six dot Four, first sentence, printed page twenty.",
+    "path": "README.md",
+    "prior_credit": "Owen Levens defined the Pascalian polynomials in Section One and posed the even-index Galois group conjecture in Section Six.",
+    "revision": "7993f22ba223595b30a3db8c5bd5b2244808b071",
+    "sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486"
+  },
+  "source_digest": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486",
+  "sources": {
+    "README.md": {
+      "sha256": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Even n →\n    let polynomial : Polynomial ℚ :=\n      Finset.sum (Finset.range (n + 1)) (fun k =>\n        Polynomial.C (Nat.choose n ((n - k) / 2) : ℚ) * Polynomial.X ^ (n - k))\n    Nonempty (Polynomial.Gal polynomial ≃* Equiv.Perm (Fin n))\n",
+    "state": "preparing",
+    "target_digest": "30f814692e03588b12200a3d609d8225414431065a3664a8e2b3ca631a2b2610"
+  },
+  "target_id": "proposition"
+}

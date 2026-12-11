@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range has one term at outer index zero and gives the constant polynomial one. For each positive index it includes the last term, which has exponent zero.",
+      "clause": "pascalian-polynomial",
+      "conclusion": "The finite sum defines exactly the polynomial on page one after substituting Levens’s formula for each Pascalian number. Its term at summation index zero is monic of the outer degree.",
+      "definitions": "Natural division of the nonnegative index difference by two gives the floor in the lower binomial entry. The polynomial embeds that binomial coefficient into the rationals and multiplies by the indicated power of the indeterminate.",
+      "dependencies": "The sum uses Mathlib finite ranges, natural binomial coefficients, and the rational polynomial constant embedding and indeterminate. The definition is already given on page one.",
+      "hypotheses": "Every summand has its index at most the outer index by membership in the finite range. Thus the natural subtraction used in the term equals ordinary integral subtraction on every summand.",
+      "nonvacuity": "The range always includes zero and the coefficient of the leading term is one. Thus the definition yields an actual nonzero polynomial for each index in the problem.",
+      "quantifiers": "The displayed formula defines one polynomial for each natural index. For a fixed index, the natural summation variable runs inclusively from zero through that index.",
+      "scope_and_credit": "The polynomial is due to Owen Levens in the introduction to the first arXiv version. The same family supplies the input to the even-index assertion on page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is even, and the generating-function expansion in Theorem Three dot Four starts with the term one. The Lean quantifier includes this zero-index case.",
+      "clause": "rational-field-and-even-domain",
+      "conclusion": "For every index satisfying the evenness premise, the target requires the stated full symmetric group for the rational splitting field of the polynomial at that index.",
+      "definitions": "Evenness is the usual divisibility by two for a natural number. The polynomial type over the rationals supplies the coefficient field used for the subsequent splitting field.",
+      "dependencies": "This clause uses Mathlib natural numbers, parity and rational polynomials. The coefficient field and parity can be read directly from Section Six, subsection Two.",
+      "hypotheses": "Parity is the sole restriction on the natural index. The ground field is fixed to the rationals as in the discussion opening Section Six, subsection Two.",
+      "nonvacuity": "Zero and two both satisfy the evenness premise. At two the sum gives a genuine quadratic with coefficients one, one, and two in descending degree.",
+      "quantifiers": "The Lean head universally binds a natural number and assumes it is even before forming the obligation. This represents every even index in the first sentence of Conjecture Six dot Four.",
+      "scope_and_credit": "Owen Levens states the even-index assertion as the first sentence of Conjecture Six dot Four. Its neighboring second sentence poses a distinct assertion on odd indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the constant polynomial one has no roots and its splitting field is the ground field. The Galois group and the permutation group of the empty set are both trivial.",
+      "clause": "full-symmetric-galois-group",
+      "conclusion": "At positive even index the Galois action on distinct roots is faithful. A group of the full symmetric group order forces the number of distinct roots to equal the degree and the action to attain every permutation.",
+      "definitions": "Polynomial Gal is the automorphism group of the splitting field over the coefficient field. The permutation group of the finite index type is the full symmetric group and Nonempty expresses the existence of an isomorphism.",
+      "dependencies": "The conclusion uses the standard faithful action of a splitting-field automorphism on the generating roots and Mathlib’s definitions of polynomial Galois groups and group equivalence.",
+      "hypotheses": "The polynomial has degree equal to its index from the leading term of the defining sum. Its splitting field is over the rationals, with the preceding even-index premise retained.",
+      "nonvacuity": "The isomorphism obligation is substantive at positive even degree. At degree two, it asks for a nontrivial automorphism because the symmetric group of two letters has order two.",
+      "quantifiers": "For each even natural index, the claim is the existence of a multiplicative group isomorphism at that index. The cardinality of the finite set being permuted is the same index.",
+      "scope_and_credit": "Levens’s first sentence on page twenty asserts the group equality in positive form. The target states that proposition and the proof workspace accepts either a proof or a disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebac65bf127c7919405f3669368a74dad2c402381f40a70e9451cb70176e6a17",
+  "repository": "lean4human/L4H-20261211-221215-EBF6-EvenIndexPascalianPolynomialsHaveFullGaloisGroups",
+  "reviewer_operation": "site-review-fPnS9hLHO_GJKsdJV-ab9j9SfhOSUW7JePAEUwek4Q4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one gives the complete defining sum, page eight supplies the zero-index term, and page twenty fixes the rational base and states the complete even-index conjecture in its first sentence. The target preserves the definition, the universal quantifier and evenness, and the full symmetric Galois group conclusion. The adjacent odd-index assertion has its own quantifier and group and is separately recorded.",
+  "source_digest": "351ee5af0d819634f347e1b25014c878edd63dd653a0a73dfacbcf34dd461486",
+  "target_id": "proposition"
+}
